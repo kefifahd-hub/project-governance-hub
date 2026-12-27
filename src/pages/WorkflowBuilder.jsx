@@ -199,10 +199,15 @@ export default function WorkflowBuilder() {
                   From Template
                 </Button>
               </Card>
+              {view === 'flowchart' && (
+                <div className="mt-4">
+                  <NodePalette onAddNode={handleAddNode} />
+                </div>
+              )}
             </div>
 
             {/* Center: Canvas */}
-            <div className="lg:col-span-6">
+            <div className={view === 'flowchart' ? 'lg:col-span-9' : 'lg:col-span-6'}>
               {activeWorkflow ? (
                 <Card className="p-4" style={{ background: 'rgba(30,39,97,0.5)', borderColor: 'rgba(202,220,252,0.1)' }}>
                   <div className="space-y-3 mb-4">
@@ -305,9 +310,11 @@ export default function WorkflowBuilder() {
             </div>
 
             {/* Right: Palette */}
-            <div className="lg:col-span-3">
-              <NodePalette onAddNode={handleAddNode} />
-            </div>
+            {view !== 'flowchart' && (
+              <div className="lg:col-span-3">
+                <NodePalette onAddNode={handleAddNode} />
+              </div>
+            )}
           </div>
         )}
       </div>
