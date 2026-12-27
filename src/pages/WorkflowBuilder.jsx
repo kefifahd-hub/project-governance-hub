@@ -9,9 +9,10 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Plus, Save, Copy, Archive, FileText, ArrowRightLeft, CheckCircle2, Wand2, Loader2 } from 'lucide-react';
+import { Plus, Save, Copy, Archive, FileText, ArrowRightLeft, CheckCircle2, Wand2, Loader2, List, Network } from 'lucide-react';
 import NodePalette from '@/components/workflow/NodePalette';
 import WorkflowCanvas from '@/components/workflow/WorkflowCanvas';
+import WorkflowFlowchart from '@/components/workflow/WorkflowFlowchart';
 import NodeEditorDialog from '@/components/workflow/NodeEditorDialog';
 import { makeNode, WORKFLOW_TEMPLATES } from '@/components/workflow/nodeTypes';
 
@@ -33,6 +34,7 @@ export default function WorkflowBuilder() {
   const [newName, setNewName] = useState('');
   const [newCategory, setNewCategory] = useState('Custom');
   const [showTemplates, setShowTemplates] = useState(false);
+  const [view, setView] = useState('list');
 
   const { data: workflows = [], isLoading } = useQuery({
     queryKey: ['workflows', projectId],
@@ -217,7 +219,7 @@ export default function WorkflowBuilder() {
                       rows={2}
                       style={{ background: 'rgba(15,23,42,0.6)', borderColor: 'rgba(202,220,252,0.2)', color: '#CADCFC' }}
                     />
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       <Select value={wfCategory} onValueChange={setWfCategory}>
                         <SelectTrigger className="w-48" style={{ background: 'rgba(15,23,42,0.6)', borderColor: 'rgba(202,220,252,0.2)', color: '#CADCFC' }}>
                           <SelectValue />
@@ -232,15 +234,46 @@ export default function WorkflowBuilder() {
                       <span className="text-xs px-2 py-1 rounded" style={{ background: 'rgba(202,220,252,0.08)', color: '#64748b' }}>
                         ~{nodes.reduce((s, n) => s + (n.durationDays || 0), 0)}d total
                       </span>
+                      <div
+                        className="ml-auto flex items-center gap-0.5 p-0.5 rounded-lg"
+                        style={{ background: 'rgba(15,23,42,0.6)', border: '1px solid rgba(202,220,252,0.12)' }}
+                      >
+                        {[
+                          { key: 'list', label: 'List', Icon: List },
+                          { key: 'flowchart', label: 'Flowchart', Icon: Network },
+                        ].map(({ key, label, Icon }) => (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => setView(key)}
+                            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs transition-colors"
+                            style={{
+                              background: view === key ? 'rgba(0,168,150,0.18)' : 'transparent',
+                              color: view === key ? '#00A896' : '#64748b',
+                            }}
+                          >
+                            <Icon className="w-3.5 h-3.5" />
+                            {label}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                  <WorkflowCanvas
-                    nodes={nodes}
-                    onReorder={setNodes}
-                    onSelect={(id) => { setSelectedId(id); setEditorOpen(true); }}
-                    onDelete={handleDeleteNode}
-                    selectedId={selectedId}
-                  />
+                  {view === 'flowchart' ? (
+                    <WorkflowFlowchart
+                      nodes={nodes}
+                      onSelect={(id) => { setSelectedId(id); setEditorOpen(true); }}
+                      selectedId={selectedId}
+                    />
+                  ) : (
+                    <WorkflowCanvas
+                      nodes={nodes}
+                      onReorder={setNodes}
+                      onSelect={(id) => { setSelectedId(id); setEditorOpen(true); }}
+                      onDelete={handleDeleteNode}
+                      selectedId={selectedId}
+                    />
+                  )}
                   <div className="flex flex-wrap justify-between gap-2 mt-4 pt-4 border-t" style={{ borderColor: 'rgba(202,220,252,0.08)' }}>
                     <Button
                       variant="outline"
