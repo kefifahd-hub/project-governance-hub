@@ -77,7 +77,7 @@ export default function AuditLogTab() {
               <span style={{ color: '#94A3B8' }}>{log.user_name || '—'}</span>
               <span style={{ color: '#64748B' }}>{log.org_name || '—'}</span>
               <span className={ACTION_COLORS[log.action] || 'text-slate-400'}>{log.action}</span>
-              <span className="truncate" style={{ color: '#64748B' }}>{log.record_name ? `${log.record_name}: ` : ''}{log.details || log.module}</span>
+              <span className="truncate" title={log.details || log.module || ''} style={{ color: '#64748B' }}>{log.record_name ? `${log.record_name}: ` : ''}{log.details || log.module}</span>
             </div>
           ))
         )}

@@ -20,6 +20,7 @@ import MobileQuality from './mobile/MobileQuality';
 import MobileReview from './mobile/MobileReview';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { SessionProvider } from '@/lib/SessionContext';
+import LoginTracker from '@/components/LoginTracker';
 import RequirePermission from '@/components/RequirePermission';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { useEffect } from 'react';
@@ -208,6 +209,7 @@ const AuthenticatedApp = () => {
 
   return (
     <SessionProvider>
+      <LoginTracker />
       <AnimatedRoutes />
     </SessionProvider>
   );
