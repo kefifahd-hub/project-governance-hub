@@ -24,7 +24,8 @@ export default function LoginTracker() {
     } catch {
       // storage blocked: log anyway
     }
-    base44.functions.invoke('logUserLogin', {}).catch(() => {});
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    base44.functions.invoke('logUserLogin', { timezone }).catch(() => {});
   }, [email]);
 
   return null;

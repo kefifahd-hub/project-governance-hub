@@ -59,7 +59,7 @@ export default function AuditLogTab() {
       </div>
 
       <div className="rounded-xl overflow-hidden" style={{ border: '1px solid rgba(202,220,252,0.1)' }}>
-        <div className="grid grid-cols-[140px_1fr_1fr_80px_1fr] gap-0 px-4 py-2 text-xs font-semibold uppercase tracking-wider"
+        <div className="grid grid-cols-[92px_130px_120px_80px_minmax(0,1fr)] gap-0 px-4 py-2 text-xs font-semibold uppercase tracking-wider"
           style={{ background: 'rgba(30,41,59,0.6)', color: '#475569', borderBottom: '1px solid rgba(202,220,252,0.1)' }}>
           <span>Timestamp</span><span>User</span><span>Org</span><span>Action</span><span>Details</span>
         </div>
@@ -69,15 +69,15 @@ export default function AuditLogTab() {
           <div className="text-center py-12 text-sm" style={{ color: '#64748B' }}>No audit events found</div>
         ) : (
           filtered.map(log => (
-            <div key={log.id} className="grid grid-cols-[140px_1fr_1fr_80px_1fr] gap-0 px-4 py-2.5 text-xs hover:bg-white/5 transition-colors"
+            <div key={log.id} className="grid grid-cols-[92px_130px_120px_80px_minmax(0,1fr)] gap-0 px-4 py-2.5 text-xs hover:bg-white/5 transition-colors"
               style={{ borderBottom: '1px solid rgba(202,220,252,0.05)' }}>
               <span style={{ color: '#475569' }}>
                 {log.timestamp ? format(new Date(log.timestamp), 'dd/MM HH:mm') : '—'}
               </span>
-              <span style={{ color: '#94A3B8' }}>{log.user_name || '—'}</span>
-              <span style={{ color: '#64748B' }}>{log.org_name || '—'}</span>
+              <span className="break-words" style={{ color: '#94A3B8' }}>{log.user_name || '—'}</span>
+              <span className="break-words" style={{ color: '#64748B' }}>{log.org_name || '—'}</span>
               <span className={ACTION_COLORS[log.action] || 'text-slate-400'}>{log.action}</span>
-              <span className="truncate" title={log.details || log.module || ''} style={{ color: '#64748B' }}>{log.record_name ? `${log.record_name}: ` : ''}{log.details || log.module}</span>
+              <span className="whitespace-normal break-words leading-snug" style={{ color: '#94A3B8' }}>{log.record_name ? `${log.record_name}: ` : ''}{log.details || log.module}</span>
             </div>
           ))
         )}

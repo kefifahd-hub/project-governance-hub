@@ -91,10 +91,18 @@ export default async function (req) {
       .catch((e) => (e.status === 401 ? null : Promise.reject(e)));
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
+    const body = await req.json().catch(() => ({}));
+    const timezone = typeof body?.timezone === 'string' ? body.timezone : '';
+
     const ip = clientIp(req);
-    const location = isPrivateIp(ip)
+    const ipPlace = isPrivateIp(ip)
       ? ''
       : await lookupLocation(ip, req.headers.get('cf-ipcountry'));
+
+    // The call can reach us through the platform's edge, so the IP may resolve
+    // to a data centre rather than the person. The browser's own timezone is a
+    // better "from where", so both are recorded.
+    const tzPlace = timezone ? timezone.split('/').pop().replace(/_/g, ' ') : '';
 
     // Org scope comes from the caller's own PlatformUser row (readable under RLS).
     const membership = await base44.entities.PlatformUser
@@ -102,9 +110,15 @@ export default async function (req) {
       .then((rows) => rows?.[0] || null)
       .catch(() => null);
 
+    // The IP's own country is only shown when there is no device timezone to
+    // go by, so a proxied address can't claim the wrong place.
+    const ipPart = !ip
+      ? 'IP unavailable'
+      : ipPlace && !tzPlace ? `IP ${ip} (${ipPlace})` : `IP ${ip}`;
+
     const details = [
-      location,
-      ip ? `IP ${ip}` : 'IP unavailable',
+      tzPlace ? `${tzPlace} (device timezone)` : ipPlace,
+      ipPart,
       browserLabel(req.headers.get('user-agent') || ''),
     ]
       .filter(Boolean)
