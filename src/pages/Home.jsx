@@ -18,6 +18,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { createPageUrl } from '../utils';
 import PlatformWelcome from '../components/PlatformWelcome';
+import ProjectTypeSelect from '@/components/projects/ProjectTypeSelect';
 import DailyPrincipleBanner from '../components/DailyPrincipleBanner';
 import { useSession } from '@/lib/SessionContext';
 
@@ -374,14 +375,10 @@ export default function Home() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label style={{ color: '#94A3B8' }}>Solution type</Label>
-                  <Select value={editFormData.projectType} onValueChange={(value) => setEditFormData({ ...editFormData, projectType: value })}>
-                    <SelectTrigger style={{ background: 'rgba(30, 39, 97, 0.5)', borderColor: 'rgba(202, 220, 252, 0.2)', color: '#F8FAFC' }}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {["ERP / Finance Platform","CRM & Sales Platform","E-commerce & Marketplace","Spare Parts Catalogue","Truck Configurator","Dealer & Branch Portal","Data & Analytics Platform","Integration & API Platform","Cloud & Infrastructure","Mobile Application","Cybersecurity & Compliance","Other"].map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  <ProjectTypeSelect
+                    value={editFormData.projectType}
+                    onChange={(value) => setEditFormData({ ...editFormData, projectType: value })}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label style={{ color: '#94A3B8' }}>Current Phase</Label>

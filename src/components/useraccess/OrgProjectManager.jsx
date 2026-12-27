@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/select';
 import { Briefcase, Archive, Trash2, ArrowRightLeft, Plus, X } from 'lucide-react';
 import { createPageUrl } from '@/utils';
+import ProjectTypeSelect from '@/components/projects/ProjectTypeSelect';
 
 const STATUS_COLOR = {
   Active: '#34d399',
@@ -16,12 +17,6 @@ const STATUS_COLOR = {
   Cancelled: '#94A3B8',
 };
 
-const PROJECT_TYPES = [
-  'ERP / Finance Platform', 'CRM & Sales Platform', 'E-commerce & Marketplace',
-  'Spare Parts Catalogue', 'Truck Configurator', 'Dealer & Branch Portal',
-  'Data & Analytics Platform', 'Integration & API Platform', 'Cloud & Infrastructure',
-  'Mobile Application', 'Cybersecurity & Compliance', 'Other',
-];
 const PROJECT_PHASES = [
   'Discovery', 'Business Case', 'Solution Design', 'Solution Approval', 'Setup & Resourcing',
   'Build & Configure', 'Integrate & Migrate', 'Test & Validate', 'Deploy & Hypercare', 'Live Operations',
@@ -167,14 +162,10 @@ export default function OrgProjectManager({ org, projects, allProjects, orgs }) 
             </div>
             <div>
               <label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Project type *</label>
-              <Select value={newProj.projectType} onValueChange={v => setNewProj(n => ({ ...n, projectType: v }))}>
-                <SelectTrigger style={{ background: 'rgba(15,23,42,0.6)', borderColor: 'rgba(202,220,252,0.2)', color: '#CADCFC' }}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent style={{ background: 'rgba(15,23,42,0.99)', borderColor: 'rgba(202,220,252,0.15)' }}>
-                  {PROJECT_TYPES.map(t => <SelectItem key={t} value={t} style={{ color: '#CADCFC' }}>{t}</SelectItem>)}
-                </SelectContent>
-              </Select>
+              <ProjectTypeSelect
+                value={newProj.projectType}
+                onChange={v => setNewProj(n => ({ ...n, projectType: v }))}
+              />
             </div>
             <div>
               <label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Current phase *</label>

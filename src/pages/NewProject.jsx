@@ -9,8 +9,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { createPageUrl } from '../utils';
 import { useSession } from '@/lib/SessionContext';
+import ProjectTypeSelect from '@/components/projects/ProjectTypeSelect';
 
 export default function NewProject() {
   const navigate = useNavigate();
@@ -30,6 +32,7 @@ export default function NewProject() {
     notes: '',
     org_id: ''
   });
+  const [generateWithAI, setGenerateWithAI] = useState(true);
 
   // Admins can place a project into any client domain; regular users always
   // create inside their own domain, so we only need the list for admins.
@@ -42,9 +45,15 @@ export default function NewProject() {
   const createProjectMutation = useMutation({
     // Stamp the new project with a domain (org_id) so it lands in the right
     // client workspace and is scoped correctly for everyone else.
-    mutationFn: (data) => {
+    mutationFn: async (data) => {
       const org_id = data.org_id || platformUser?.org_id || undefined;
-      return base44.entities.Project.create({ ...data, org_id });
+      const project = await base44.entities.Project.create({ ...data, org_id });
+      if (generateWithAI) {
+        try {
+          await base44.functions.invoke('governanceAI', { mode: 'populateProject', projectId: project.id });
+        } catch { /* the project itself is created either way */ }
+      }
+      return project;
     },
     onSuccess: (newProject) => {
       queryClient.invalidateQueries({ queryKey: ['projects'] });
@@ -119,18 +128,12 @@ export default function NewProject() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="projectType" style={{ color: '#94A3B8' }}>Solution type *</Label>
-                  <Select
+                  <Label htmlFor="projectType" style={{ color: '#94A3B8' }}>Project type (client end solution) *</Label>
+                  <ProjectTypeSelect
                     value={formData.projectType}
-                    onValueChange={(value) => setFormData({ ...formData, projectType: value })}
-                  >
-                    <SelectTrigger style={{ background: 'rgba(30, 39, 97, 0.5)', borderColor: 'rgba(202, 220, 252, 0.2)', color: '#F8FAFC' }}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {["ERP / Finance Platform","CRM & Sales Platform","E-commerce & Marketplace","Spare Parts Catalogue","Truck Configurator","Dealer & Branch Portal","Data & Analytics Platform","Integration & API Platform","Cloud & Infrastructure","Mobile Application","Cybersecurity & Compliance","Other"].map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                    onChange={(value) => setFormData({ ...formData, projectType: value })}
+                  />
+                  <p className="text-xs" style={{ color: '#64748B' }}>Battery, data center, car manufacturer, rail and IT platforms. Add your own type at the bottom of the list.</p>
                 </div>
 
                 <div className="space-y-2">
@@ -218,9 +221,34 @@ export default function NewProject() {
                 />
               </div>
 
+              <div className="flex items-start gap-3 rounded-lg p-4" style={{ background: 'rgba(30, 39, 97, 0.35)', border: '1px solid rgba(202, 220, 252, 0.1)' }}>
+                <Checkbox
+                  id="generateWithAI"
+                  checked={generateWithAI}
+                  onCheckedChange={(v) => setGenerateWithAI(!!v)}
+                  style={{ borderColor: 'rgba(202, 220, 252, 0.4)' }}
+                />
+                <div>
+                  <Label htmlFor="generateWithAI" className="cursor-pointer" style={{ color: '#CADCFC' }}>
+                    Generate the project charter, risks and governance content with AI
+                  </Label>
+                  <p className="text-xs mt-1" style={{ color: '#94A3B8' }}>
+                    Creates the charter, 10+ risks, RAID items, stakeholders and requirements from the project details above.
+                  </p>
+                </div>
+              </div>
+
+              {createProjectMutation.isPending && (
+                <p className="text-sm" style={{ color: '#5eead4' }}>
+                  {generateWithAI
+                    ? 'Creating the project and generating the charter, risks and governance content. This takes about half a minute.'
+                    : 'Creating the project…'}
+                </p>
+              )}
+
               <div className="flex gap-3 pt-4">
-                <Button type="submit" style={{ background: 'linear-gradient(135deg, #028090 0%, #00A896 100%)', color: '#F8FAFC' }} className="hover:opacity-90">
-                  Create Project
+                <Button type="submit" disabled={createProjectMutation.isPending} style={{ background: 'linear-gradient(135deg, #028090 0%, #00A896 100%)', color: '#F8FAFC' }} className="hover:opacity-90">
+                  {createProjectMutation.isPending ? 'Creating…' : 'Create Project'}
                 </Button>
                 <Button
                   type="button"

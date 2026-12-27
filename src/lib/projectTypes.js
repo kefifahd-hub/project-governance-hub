@@ -1,0 +1,27 @@
+// Default project / solution types. Seeded into the ProjectType entity so every
+// project form can offer them and new types can be added without a schema change.
+export const DEFAULT_PROJECT_TYPES = [
+  { name: 'Battery Gigafactory', category: 'End Solution', sortOrder: 1 },
+  { name: 'Data Center', category: 'End Solution', sortOrder: 2 },
+  { name: 'Car Manufacturer / Automotive OEM', category: 'End Solution', sortOrder: 3 },
+  { name: 'Truck & Commercial Vehicle OEM', category: 'End Solution', sortOrder: 4 },
+  { name: 'Rail & Train Systems', category: 'End Solution', sortOrder: 5 },
+  { name: 'Semiconductor Fab', category: 'End Solution', sortOrder: 6 },
+  { name: 'Wind / Solar Farm', category: 'End Solution', sortOrder: 7 },
+  { name: 'Chemical & Process Plant', category: 'End Solution', sortOrder: 8 },
+  { name: 'Logistics & Distribution Hub', category: 'End Solution', sortOrder: 9 },
+  { name: 'Retail Chain', category: 'End Solution', sortOrder: 10 },
+  { name: 'Bank / Insurance', category: 'End Solution', sortOrder: 11 },
+  { name: 'ERP / Finance Platform', category: 'IT Solution', sortOrder: 20 },
+  { name: 'CRM & Sales Platform', category: 'IT Solution', sortOrder: 21 },
+  { name: 'E-commerce & Marketplace', category: 'IT Solution', sortOrder: 22 },
+  { name: 'Spare Parts Catalogue', category: 'IT Solution', sortOrder: 23 },
+  { name: 'Truck Configurator', category: 'IT Solution', sortOrder: 24 },
+  { name: 'Dealer & Branch Portal', category: 'IT Solution', sortOrder: 25 },
+  { name: 'Data & Analytics Platform', category: 'IT Solution', sortOrder: 26 },
+  { name: 'Integration & API Platform', category: 'IT Solution', sortOrder: 27 },
+  { name: 'Cloud & Infrastructure', category: 'IT Solution', sortOrder: 28 },
+  { name: 'Mobile Application', category: 'IT Solution', sortOrder: 29 },
+  { name: 'Cybersecurity & Compliance', category: 'IT Solution', sortOrder: 30 },
+  { name: 'Other', category: 'Other', sortOrder: 99 },
+];

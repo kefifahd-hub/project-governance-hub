@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, FileCheck, Users, AlertTriangle, Network, KeyRound, ClipboardCheck, GitBranch, BookOpen, Search, BarChart3 } from 'lucide-react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ArrowLeft, FileCheck, Users, AlertTriangle, Network, KeyRound, ClipboardCheck, GitBranch, BookOpen, Search, BarChart3, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { createPageUrl } from '../utils';
@@ -14,6 +14,20 @@ export default function ProjectDashboard() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const projectId = searchParams.get('id');
+  const queryClient = useQueryClient();
+  const [generating, setGenerating] = useState(false);
+
+  // Fills whatever governance content the project is still missing (charter, risks,
+  // RAID, stakeholders, requirements) from its own record.
+  const generateGovernance = async () => {
+    setGenerating(true);
+    try {
+      await base44.functions.invoke('governanceAI', { mode: 'populateProject', projectId });
+      await queryClient.invalidateQueries();
+    } finally {
+      setGenerating(false);
+    }
+  };
 
   const { data: project, isLoading } = useQuery({
     queryKey: ['project', projectId],
@@ -154,16 +168,28 @@ export default function ProjectDashboard() {
       {/* Header */}
       <div className="shadow-sm" style={{ background: 'rgba(15, 23, 42, 0.95)', borderBottom: '1px solid rgba(202, 220, 252, 0.1)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
-          <Button
-            variant="ghost"
-            onClick={() => navigate(createPageUrl('Home'))}
-            className="mb-4 hover:bg-opacity-10"
-            style={{ color: '#CADCFC' }}
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            <span className="hidden sm:inline">Back to Projects</span>
-            <span className="sm:hidden">Back</span>
-          </Button>
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <Button
+              variant="ghost"
+              onClick={() => navigate(createPageUrl('Home'))}
+              className="hover:bg-opacity-10"
+              style={{ color: '#CADCFC' }}
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              <span className="hidden sm:inline">Back to Projects</span>
+              <span className="sm:hidden">Back</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={generateGovernance}
+              disabled={generating}
+              style={{ borderColor: 'rgba(202, 220, 252, 0.3)', color: '#CADCFC' }}
+            >
+              <Sparkles className="w-4 h-4 mr-2" />
+              {generating ? 'Generating…' : 'Fill charter & risks with AI'}
+            </Button>
+          </div>
 
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
             <div>

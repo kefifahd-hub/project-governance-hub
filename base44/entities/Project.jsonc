@@ -16,21 +16,7 @@
     },
     "projectType": {
       "type": "string",
-      "enum": [
-        "ERP / Finance Platform",
-        "CRM & Sales Platform",
-        "E-commerce & Marketplace",
-        "Spare Parts Catalogue",
-        "Truck Configurator",
-        "Dealer & Branch Portal",
-        "Data & Analytics Platform",
-        "Integration & API Platform",
-        "Cloud & Infrastructure",
-        "Mobile Application",
-        "Cybersecurity & Compliance",
-        "Other"
-      ],
-      "description": "Solution type / platform category"
+      "description": "Project / solution type. Values come from the ProjectType list (end solutions such as battery gigafactory, data center, car manufacturer, rail, and IT platform types), so new types can be added without a schema change."
     },
     "totalBudgetEurM": {
       "type": "number",

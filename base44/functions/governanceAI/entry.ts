@@ -498,6 +498,104 @@ ${fullContext}`,
       });
     }
 
+    // ── POPULATE PROJECT MODE ──
+    // Fills the governance documents a project is still missing (charter, risks,
+    // RAID, stakeholders, requirements) from the project's own record.
+    if (mode === 'populateProject') {
+      if (!projectId) return Response.json({ error: 'projectId is required' }, { status: 400 });
+      const project = await base44.asServiceRole.entities.Project
+        .get(projectId)
+        .catch((e) => (e.status === 404 ? null : Promise.reject(e)));
+      if (!project) return Response.json({ error: 'Project not found' }, { status: 404 });
+      if (!isAdmin && (!callerOrgId || project.org_id !== callerOrgId)) {
+        return Response.json({ error: 'Forbidden' }, { status: 403 });
+      }
+
+      const [charterRows, riskRows, raidRows, stakeholderRows, requirementRows] = await Promise.all([
+        base44.asServiceRole.entities.ProjectCharter.filter({ projectId }),
+        base44.asServiceRole.entities.Risk.filter({ projectId }),
+        base44.asServiceRole.entities.RaidItem.filter({ projectId }),
+        base44.asServiceRole.entities.Stakeholder.filter({ projectId }),
+        base44.asServiceRole.entities.Requirement.filter({ projectId }),
+      ]);
+      const missing = {
+        charter: !charterRows?.length,
+        risks: !riskRows?.length,
+        raid: !raidRows?.length,
+        stakeholders: !stakeholderRows?.length,
+        requirements: !requirementRows?.length,
+      };
+      if (!Object.values(missing).some(Boolean)) {
+        return Response.json({ success: true, created: {}, skippedAll: true });
+      }
+
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: `${SYSTEM_PROMPT}
+
+Based on the project record below, generate the governance content this project is missing. Use the client's end solution and delivery model to make the content specific and realistic. Use IT / software delivery and PMO governance language (discovery, solution design, build and configure, integrate and migrate, test and validate, deploy and hypercare, live operations), never industrial construction wording.
+
+- Charter: a complete project charter with purpose, objectives, measurable success criteria, scope in and out, key deliverables, milestones summary, budget, assumptions, constraints, risks summary, sponsor, project manager and stakeholder summary.
+- Risks: 10 to 12 project risks with category, probability (1 low, 2 medium, 3 high), impact (1 low, 2 medium, 3 high), a concrete mitigation plan and an owner. Cover technical, schedule, financial, regulatory and adoption risk, specific to this client and solution.
+- RAID: 5 to 8 items mixing assumptions, issues and dependencies with impact, status, owner and due date.
+- Stakeholders: 5 to 8 stakeholders with realistic names, roles, companies, influence, interest and engagement strategy.
+- Requirements: 6 to 10 requirements with codes (REQ-001 ...), type, priority and acceptance criteria.
+
+Project record:
+${JSON.stringify(project)}`,
+        response_json_schema: {
+          type: 'object',
+          properties: {
+            charter: { type: 'object', properties: { purpose: { type: 'string' }, objectives: { type: 'string' }, successCriteria: { type: 'string' }, scopeIncluded: { type: 'string' }, scopeExcluded: { type: 'string' }, deliverables: { type: 'string' }, milestonesSummary: { type: 'string' }, estimatedBudgetEurM: { type: 'number' }, assumptions: { type: 'string' }, constraints: { type: 'string' }, risksSummary: { type: 'string' }, sponsor: { type: 'string' }, projectManager: { type: 'string' }, stakeholdersSummary: { type: 'string' } } },
+            risks: { type: 'array', items: { type: 'object', properties: { riskDescription: { type: 'string' }, category: { type: 'string', enum: ['Technical', 'Financial', 'Schedule', 'Regulatory', 'Environmental', 'Safety'] }, probability: { type: 'number' }, impact: { type: 'number' }, mitigationPlan: { type: 'string' }, owner: { type: 'string' } } } },
+            raid: { type: 'array', items: { type: 'object', properties: { itemType: { type: 'string', enum: ['Assumption', 'Issue', 'Dependency'] }, title: { type: 'string' }, description: { type: 'string' }, impact: { type: 'string', enum: ['High', 'Medium', 'Low'] }, status: { type: 'string', enum: ['Open', 'In Progress', 'Closed'] }, owner: { type: 'string' }, dueDate: { type: 'string' } } } },
+            stakeholders: { type: 'array', items: { type: 'object', properties: { stakeholderName: { type: 'string' }, role: { type: 'string' }, company: { type: 'string' }, category: { type: 'string', enum: ['Internal', 'External'] }, influence: { type: 'string', enum: ['High', 'Medium', 'Low'] }, interest: { type: 'string', enum: ['High', 'Medium', 'Low'] }, engagementCurrent: { type: 'string', enum: ['Unaware', 'Resistant', 'Neutral', 'Supportive', 'Leading'] }, engagementDesired: { type: 'string', enum: ['Unaware', 'Resistant', 'Neutral', 'Supportive', 'Leading'] }, engagementStrategy: { type: 'string' }, contact: { type: 'string' } } } },
+            requirements: { type: 'array', items: { type: 'object', properties: { reqCode: { type: 'string' }, description: { type: 'string' }, reqType: { type: 'string', enum: ['Functional', 'Non-functional', 'Business', 'Technical', 'Regulatory'] }, priority: { type: 'string', enum: ['Must', 'Should', 'Could', "Won't"] }, source: { type: 'string' }, status: { type: 'string', enum: ['Proposed', 'Approved', 'Implemented', 'Verified', 'Deferred'] }, acceptanceCriteria: { type: 'string' } } } },
+          },
+          required: ['charter', 'risks', 'raid', 'stakeholders', 'requirements'],
+        },
+      });
+
+      const created = {};
+      const orgId = project.org_id;
+      if (missing.charter && result.charter) {
+        created.charter = await base44.asServiceRole.entities.ProjectCharter.create({ ...result.charter, projectId, org_id: orgId, approvalStatus: 'Draft' });
+      }
+      if (missing.risks && result.risks?.length) {
+        const rows = result.risks.map((r) => {
+          const probability = Math.min(3, Math.max(1, Math.round(Number(r.probability) || 2)));
+          const impact = Math.min(3, Math.max(1, Math.round(Number(r.impact) || 2)));
+          const score = probability * impact;
+          return {
+            ...r, probability, impact, riskScore: score,
+            riskLevel: score >= 6 ? 'High' : score >= 4 ? 'Medium' : 'Low',
+            status: 'Open', projectId, org_id: orgId,
+          };
+        });
+        created.risks = await base44.asServiceRole.entities.Risk.bulkCreate(rows);
+      }
+      if (missing.raid && result.raid?.length) {
+        created.raid = await base44.asServiceRole.entities.RaidItem.bulkCreate(result.raid.map((r) => ({ ...r, projectId, org_id: orgId })));
+      }
+      if (missing.stakeholders && result.stakeholders?.length) {
+        created.stakeholders = await base44.asServiceRole.entities.Stakeholder.bulkCreate(result.stakeholders.map((s) => ({ ...s, projectId, org_id: orgId })));
+      }
+      if (missing.requirements && result.requirements?.length) {
+        created.requirements = await base44.asServiceRole.entities.Requirement.bulkCreate(result.requirements.map((r) => ({ ...r, projectId, org_id: orgId })));
+      }
+
+      return Response.json({
+        success: true,
+        skipped: Object.entries(missing).filter(([, isMissing]) => !isMissing).map(([key]) => key),
+        created: {
+          charter: created.charter ? 1 : 0,
+          risks: created.risks?.length || 0,
+          raid: created.raid?.length || 0,
+          stakeholders: created.stakeholders?.length || 0,
+          requirements: created.requirements?.length || 0,
+        },
+      });
+    }
+
     return Response.json({ error: 'Invalid mode' }, { status: 400 });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });

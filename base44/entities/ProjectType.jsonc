@@ -1,0 +1,81 @@
+{
+  "name": "ProjectType",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Project / solution type, e.g. Battery Gigafactory or ERP / Finance Platform"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "End Solution",
+        "IT Solution",
+        "Other"
+      ],
+      "default": "Other",
+      "description": "Whether this is the client's end solution (plant, product, network) or an IT platform type",
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description of the project type"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "sortOrder": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
