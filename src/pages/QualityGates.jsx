@@ -11,17 +11,8 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { createPageUrl } from '../utils';
 import OptimizeWithAI from '../components/governance/OptimizeWithAI';
-
-const GATE_DEFS = [
-  { number: 0, name: 'QG0 — Opportunity', checklist: ['Business case defined', 'User demand validated', 'High-level budget range identified', 'Strategic alignment confirmed'] },
-  { number: 1, name: 'QG1 — Concept', checklist: ['Solution concept agreed', 'Platform shortlist defined', 'Order of magnitude estimate', 'Risk register initiated', 'Stakeholder map created'] },
-  { number: 2, name: 'QG2 — Solution Design Complete', checklist: ['Design package complete', 'Detailed estimate (±20%)', 'Integration & data path defined', 'Delivery strategy approved', 'Security & compliance review completed', 'Charter approved'] },
-  { number: 3, name: 'QG3 — Solution Approval', checklist: ['NPV/IRR targets met', 'Funding secured', 'Board approval obtained', 'Delivery plan approved', 'Vendor contract strategy finalized'] },
-  { number: 4, name: 'QG4 — Setup & Resourcing', checklist: ['Delivery team mobilized', 'Baseline schedule established', 'Budget allocated to WBS', 'Licences approved', 'Environment access secured'] },
-  { number: 5, name: 'QG5 — Build & Integration', checklist: ['Development started', 'Core platform configured', 'Key integrations built', 'Quality plan in execution', 'Security controls in place'] },
-  { number: 6, name: 'QG6 — Test & Validate', checklist: ['System testing verified', 'UAT completed', 'Go-live plan approved', 'User training started', 'Critical defects <5% open'] },
-  { number: 7, name: 'QG7 — Live Operations', checklist: ['Performance tests passed', 'Adoption curve on target', 'Handover to support complete', 'Final cost reconciliation done', 'Lessons learned documented'] },
-];
+import DepartmentChecklist from '../components/qualitygates/DepartmentChecklist';
+import { GATE_DEFS, defaultChecklist, mergeChecklist } from '../lib/qualityGateDefinitions';
 
 const STATUS_STYLES = {
   'Not Reached': { icon: Circle, color: 'text-slate-500 bg-slate-500/10' },
@@ -48,11 +39,7 @@ export default function QualityGates() {
   // Merge gate definitions with saved data; seed if missing
   const mergedGates = GATE_DEFS.map(def => {
     const saved = gates.find(g => g.gateNumber === def.number);
-    let checklist = def.checklist;
-    if (saved?.checklist) {
-      try { checklist = JSON.parse(saved.checklist); } catch { /* keep default */ }
-    }
-    return { ...def, ...saved, checklist };
+    return { ...def, ...saved, checklist: mergeChecklist(def, saved?.checklist) };
   });
 
   // Auto-seed gates on first load
@@ -67,7 +54,7 @@ export default function QualityGates() {
             gateNumber: def.number,
             gateName: def.name,
             status: def.number === 0 ? 'Active' : 'Not Reached',
-            checklist: JSON.stringify(def.checklist.map((text, i) => ({ id: `${def.number}-${i}`, text, checked: false }))),
+            checklist: JSON.stringify(defaultChecklist(def)),
           }))
         );
       }
@@ -89,8 +76,8 @@ export default function QualityGates() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['qualityGates', projectId] }),
   });
 
-  const toggleChecklistItem = (gate, itemIdx) => {
-    const newChecklist = gate.checklist.map((item, i) => i === itemIdx ? { ...item, checked: !item.checked } : item);
+  const toggleChecklistItem = (gate, target) => {
+    const newChecklist = gate.checklist.map(item => item.id === target.id ? { ...item, checked: !item.checked } : item);
     const checkedCount = newChecklist.filter(i => i.checked).length;
     const changes = { checklist: JSON.stringify(newChecklist) };
     // Auto-set status to Active if any items checked and currently Not Reached
@@ -124,6 +111,7 @@ export default function QualityGates() {
             const isOpen = expandedGate === gate.number;
             const checkedCount = gate.checklist?.filter(i => i.checked).length || 0;
             const totalCount = gate.checklist?.length || 0;
+            const deptCount = new Set(gate.checklist?.map(i => i.dept || 'General')).size;
             return (
               <Card key={gate.number} style={{ background: 'rgba(30,39,97,0.5)', borderColor: gate.status === 'Active' ? 'rgba(0,168,150,0.3)' : 'rgba(202,220,252,0.1)' }}>
                 <CardContent className="pt-4">
@@ -133,7 +121,7 @@ export default function QualityGates() {
                       <h3 className="font-semibold" style={{ color: '#CADCFC' }}>{gate.name}</h3>
                       <div className="flex items-center gap-3 text-xs mt-0.5" style={{ color: '#94A3B8' }}>
                         <span>{gate.status}</span>
-                        {totalCount > 0 && <span>Checklist: {checkedCount}/{totalCount}</span>}
+                        {totalCount > 0 && <span>{deptCount} departments · {checkedCount}/{totalCount} items</span>}
                         {gate.owner && <span>Owner: {gate.owner}</span>}
                       </div>
                     </div>
@@ -142,15 +130,10 @@ export default function QualityGates() {
 
                   {isOpen && (
                     <div className="mt-4 space-y-4 pl-2">
-                      {/* Checklist */}
+                      {/* Checklist by department */}
                       <div className="space-y-1.5">
-                        <Label style={{ color: '#94A3B8' }} className="text-xs uppercase tracking-wide">Readiness Checklist</Label>
-                        {gate.checklist?.map((item, idx) => (
-                          <button key={item.id || idx} onClick={() => toggleChecklistItem(gate, idx)} className="w-full flex items-center gap-2 py-1.5 text-left group">
-                            {item.checked ? <CheckCircle2 className="w-4 h-4 text-green-400" /> : <Circle className="w-4 h-4 text-slate-600 group-hover:text-slate-400" />}
-                            <span className="text-sm" style={{ color: item.checked ? '#CADCFC' : '#94A3B8', textDecoration: item.checked ? 'none' : 'none' }}>{item.text}</span>
-                          </button>
-                        ))}
+                        <Label style={{ color: '#94A3B8' }} className="text-xs uppercase tracking-wide">Department Readiness Checklist</Label>
+                        <DepartmentChecklist items={gate.checklist} onToggle={(item) => toggleChecklistItem(gate, item)} />
                       </div>
 
                       {/* Gate controls */}
