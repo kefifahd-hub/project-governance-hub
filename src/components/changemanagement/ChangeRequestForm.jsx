@@ -9,7 +9,7 @@ import { ArrowLeft, Save } from 'lucide-react';
 
 const SUB_CATEGORIES = {
   'Scope': ['Client scope addition','Scope reduction','Scope clarification'],
-  'Design / Technical': ['Equipment specification','Process design','Layout change','Material change','Chemistry change'],
+  'Design / Technical': ['System specification','Solution design','Architecture change','Data model change','Integration change'],
   'Cost / Budget': ['CAPEX increase','CAPEX decrease','OPEX change','Contingency draw','Value engineering'],
   'Schedule': ['Acceleration','Delay','Resequencing','Milestone change'],
   'Procurement': ['Supplier change','Price escalation','Lead time change','Specification change'],
@@ -18,7 +18,7 @@ const SUB_CATEGORIES = {
   'Other': ['Force majeure','Stakeholder request','Lessons learned'],
 };
 
-const MODULES = ['Finance Model','Master Schedule','Site Selection','Feasibility Study','Equipment','Building','Product'];
+const MODULES = ['Finance Model','Master Schedule','Platform Selection','Feasibility Study','Infrastructure','Environment','Product'];
 
 const STATUS_FLOW = {
   'Draft': ['Submitted', 'Withdrawn'],

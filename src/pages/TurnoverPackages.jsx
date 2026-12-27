@@ -43,7 +43,7 @@ export default function TurnoverPackages() {
   });
 
   const total = packages.length;
-  const turnedOver = packages.filter(p => p.status === 'Turned Over to Ops').length;
+  const turnedOver = packages.filter(p => p.status === 'Handed Over to Support').length;
   const pctTurnedOver = total ? Math.round((turnedOver / total) * 100) : 0;
   const punchlistAOpen = packages.reduce((s, p) => s + (p.punchlistA || 0), 0);
 
@@ -65,7 +65,7 @@ export default function TurnoverPackages() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-bold flex items-center gap-2" style={{ color: '#CADCFC' }}>
-              <KeyRound className="w-5 h-5" style={{ color: '#22c55e' }} /> Turnover Packages
+              <KeyRound className="w-5 h-5" style={{ color: '#22c55e' }} /> Release Handover
             </h1>
             <p className="text-xs mt-0.5" style={{ color: '#94A3B8' }}>{project?.projectName} · {total} packages</p>
           </div>
@@ -98,13 +98,13 @@ export default function TurnoverPackages() {
           </Card>
           <Card style={{ background: 'rgba(30,39,97,0.5)', borderColor: 'rgba(202,220,252,0.1)' }}>
             <CardContent className="pt-4">
-              <span className="text-xs uppercase tracking-wide" style={{ color: '#94A3B8' }}>% Turned Over</span>
+              <span className="text-xs uppercase tracking-wide" style={{ color: '#94A3B8' }}>% Handed Over</span>
               <div className="text-2xl font-bold" style={{ color: '#22c55e' }}>{pctTurnedOver}%</div>
             </CardContent>
           </Card>
           <Card style={{ background: 'rgba(30,39,97,0.5)', borderColor: 'rgba(202,220,252,0.1)' }}>
             <CardContent className="pt-4">
-              <span className="text-xs uppercase tracking-wide" style={{ color: '#94A3B8' }}>Punchlist A Open</span>
+              <span className="text-xs uppercase tracking-wide" style={{ color: '#94A3B8' }}>Critical Defects Open</span>
               <div className="text-2xl font-bold" style={{ color: punchlistAOpen > 0 ? '#EF4444' : '#CADCFC' }}>{punchlistAOpen}</div>
             </CardContent>
           </Card>
@@ -139,7 +139,7 @@ export default function TurnoverPackages() {
                                   style={{ background: 'rgba(30,39,97,0.7)', border: '1px solid rgba(202,220,252,0.12)', ...prov.draggableProps.style }}>
                                   <div className="flex items-center justify-between mb-1">
                                     <span className="text-xs font-mono font-semibold" style={{ color: '#CADCFC' }}>{p.packageCode}</span>
-                                    {(p.punchlistA || 0) > 0 && <Badge className="bg-red-500/20 text-red-400">A:{p.punchlistA}</Badge>}
+                                    {(p.punchlistA || 0) > 0 && <Badge className="bg-red-500/20 text-red-400">Crit:{p.punchlistA}</Badge>}
                                   </div>
                                   <div className="text-sm font-medium truncate" style={{ color: '#F8FAFC' }}>{p.systemName}</div>
                                   {p.subsystem && <div className="text-xs truncate" style={{ color: '#64748b' }}>{p.subsystem}</div>}
@@ -167,11 +167,11 @@ export default function TurnoverPackages() {
               <thead style={{ background: 'rgba(15,23,42,0.8)' }}>
                 <tr className="text-left" style={{ color: '#94A3B8' }}>
                   <th className="px-3 py-2">Code</th>
-                  <th className="px-3 py-2">System</th>
+                  <th className="px-3 py-2">Service</th>
                   <th className="px-3 py-2">Status</th>
-                  <th className="px-3 py-2">Punch A</th>
-                  <th className="px-3 py-2">Punch B</th>
-                  <th className="px-3 py-2">Custodian</th>
+                  <th className="px-3 py-2">Critical</th>
+                  <th className="px-3 py-2">Minor</th>
+                  <th className="px-3 py-2">Handover</th>
                   <th className="px-3 py-2">Target</th>
                   <th className="px-3 py-2">Actual</th>
                 </tr>
@@ -180,11 +180,11 @@ export default function TurnoverPackages() {
                 {packages.map(p => (
                   <tr key={p.id} onClick={() => openEdit(p)} className="cursor-pointer hover:bg-white/5" style={{ color: '#CADCFC', borderTop: '1px solid rgba(202,220,252,0.06)' }}>
                     <td className="px-3 py-2 font-mono" data-label="Code">{p.packageCode}</td>
-                    <td className="px-3 py-2" data-label="System">{p.systemName}</td>
+                    <td className="px-3 py-2" data-label="Service">{p.systemName}</td>
                     <td className="px-3 py-2" data-label="Status"><span className="px-2 py-0.5 rounded text-xs" style={{ background: 'rgba(34,197,94,0.15)', color: '#22c55e' }}>{p.status}</span></td>
-                    <td className="px-3 py-2" data-label="Punch A" style={{ color: (p.punchlistA || 0) > 0 ? '#EF4444' : '#94A3B8' }}>{p.punchlistA || 0}</td>
-                    <td className="px-3 py-2" data-label="Punch B">{p.punchlistB || 0}</td>
-                    <td className="px-3 py-2 text-xs" data-label="Custodian">{p.custodianFrom} → {p.custodianTo}</td>
+                    <td className="px-3 py-2" data-label="Critical" style={{ color: (p.punchlistA || 0) > 0 ? '#EF4444' : '#94A3B8' }}>{p.punchlistA || 0}</td>
+                    <td className="px-3 py-2" data-label="Minor">{p.punchlistB || 0}</td>
+                    <td className="px-3 py-2 text-xs" data-label="Handover">{p.custodianFrom} → {p.custodianTo}</td>
                     <td className="px-3 py-2 text-xs" data-label="Target">{p.targetDate ? new Date(p.targetDate).toLocaleDateString() : '—'}</td>
                     <td className="px-3 py-2 text-xs" data-label="Actual">{p.actualDate ? new Date(p.actualDate).toLocaleDateString() : '—'}</td>
                   </tr>

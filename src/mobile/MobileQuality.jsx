@@ -103,8 +103,8 @@ function NewIssueSheet({ open, onClose, projectId, ncs, author }) {
           <Field label="What's wrong? *"><TextArea value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="e.g. Weld porosity on pipe rack beam B4" /></Field>
           <Field group label="Severity"><Choice options={['Minor', 'Major', 'Critical']} value={form.severity} colors={SEVERITY_COLOR} onChange={(v) => set('severity', v)} /></Field>
           <Field group label="Photos"><PhotoCapture value={photos} onChange={setPhotos} /></Field>
-          <Field label="Location"><TextInput value={form.location} onChange={(e) => set('location', e.target.value)} placeholder="Building / zone / grid line" /></Field>
-          <Field label="Assign to"><TextInput value={form.assignedTo} onChange={(e) => set('assignedTo', e.target.value)} placeholder="Contractor or person" /></Field>
+          <Field label="Location"><TextInput value={form.location} onChange={(e) => set('location', e.target.value)} placeholder="Environment / module" /></Field>
+          <Field label="Assign to"><TextInput value={form.assignedTo} onChange={(e) => set('assignedTo', e.target.value)} placeholder="Team or person" /></Field>
           <Field label="Close by"><TextInput type="date" min={todayIso()} value={form.targetCloseDate} onChange={(e) => set('targetCloseDate', e.target.value)} /></Field>
           <Field label="Notes"><TextArea rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></Field>
           <PrimaryButton disabled={!form.description.trim() || create.isPending} onClick={() => create.mutate()}>{create.isPending ? 'Saving…' : 'Log issue'}</PrimaryButton>

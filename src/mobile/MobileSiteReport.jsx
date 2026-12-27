@@ -27,7 +27,7 @@ export default function MobileSiteReport() {
   });
 
   return (
-    <MobilePage title="Daily site report" subtitle="Capture today's site activity" back={projectId ? `/m/project?id=${projectId}` : '/m'}>
+    <MobilePage title="Daily delivery report" subtitle="Capture today's delivery activity" back={projectId ? `/m/project?id=${projectId}` : '/m'}>
       <Card className="space-y-3">
         <Field label="Project"><ProjectSelect value={projectId} onChange={setProjectId} /></Field>
         <Field label="Date"><TextInput type="date" value={reportDate} max={todayIso()} onChange={(e) => setReportDate(e.target.value)} /></Field>
@@ -122,10 +122,10 @@ function ReportForm({ projectId, reportDate, existing, author }) {
       {manpower.map((m, i) => (
         <Card key={i} className="space-y-2">
           <RowHeader label={`Crew ${i + 1}`} onRemove={() => remove(setManpower, i)} />
-          <TextInput placeholder="Contractor" value={m.contractor_name} onChange={(e) => row(setManpower, i, { contractor_name: e.target.value })} />
+          <TextInput placeholder="Team" value={m.contractor_name} onChange={(e) => row(setManpower, i, { contractor_name: e.target.value })} />
           <TextInput placeholder="Activity" value={m.activity_description} onChange={(e) => row(setManpower, i, { activity_description: e.target.value })} />
           <div className="grid grid-cols-3 gap-2">
-            <TextInput placeholder="Zone" value={m.zone} onChange={(e) => row(setManpower, i, { zone: e.target.value })} />
+            <TextInput placeholder="Workstream" value={m.zone} onChange={(e) => row(setManpower, i, { zone: e.target.value })} />
             <TextInput placeholder="Workers" inputMode="numeric" value={m.workforce_count} onChange={(e) => row(setManpower, i, { workforce_count: e.target.value })} />
             <TextInput placeholder="Hours" inputMode="decimal" value={m.worked_hours} onChange={(e) => row(setManpower, i, { worked_hours: e.target.value })} />
           </div>
@@ -137,7 +137,7 @@ function ReportForm({ projectId, reportDate, existing, author }) {
       {equipment.map((q, i) => (
         <Card key={i} className="space-y-2">
           <RowHeader label={`Equipment ${i + 1}`} onRemove={() => remove(setEquipment, i)} />
-          <TextInput placeholder="Type (e.g. Mobile crane)" value={q.equipment_type} onChange={(e) => row(setEquipment, i, { equipment_type: e.target.value })} />
+          <TextInput placeholder="Type (e.g. Test environment)" value={q.equipment_type} onChange={(e) => row(setEquipment, i, { equipment_type: e.target.value })} />
           <div className="grid grid-cols-3 gap-2">
             <TextInput placeholder="Qty" inputMode="numeric" value={q.quantity} onChange={(e) => row(setEquipment, i, { quantity: e.target.value })} />
             <TextInput placeholder="Working" inputMode="numeric" value={q.operational} onChange={(e) => row(setEquipment, i, { operational: e.target.value })} />
@@ -163,7 +163,7 @@ function ReportForm({ projectId, reportDate, existing, author }) {
       <SectionTitle>Photos & notes</SectionTitle>
       <Card className="space-y-3">
         <PhotoCapture value={photos} onChange={setPhotos} />
-        <TextInput placeholder="Main contractor" value={form.contractorName || ''} onChange={(e) => set('contractorName', e.target.value)} />
+        <TextInput placeholder="Main delivery partner" value={form.contractorName || ''} onChange={(e) => set('contractorName', e.target.value)} />
         <TextArea placeholder="Other notes" value={form.additionalNotes || ''} onChange={(e) => set('additionalNotes', e.target.value)} />
       </Card>
 

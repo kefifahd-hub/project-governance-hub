@@ -208,7 +208,7 @@ export default function WeeklyAutoSections({ projectId, enabledSections, reporti
             <Stat label="Weather Days Lost" value={weatherDays} color={weatherDays > 0 ? '#ef4444' : '#10b981'} />
           </div>
           {weekDSRs.length === 0 && (
-            <p className="text-xs mt-2" style={{ color: '#64748b' }}>No daily site reports filed for this week.</p>
+            <p className="text-xs mt-2" style={{ color: '#64748b' }}>No daily delivery reports filed for this week.</p>
           )}
         </Section>
       )}

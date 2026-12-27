@@ -63,7 +63,7 @@ export default function LessonDialog({ open, onClose, projectId, lesson, onDelet
             </div>
             <div>
               <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Phase</Label>
-              <Input value={form.phase || ''} onChange={e => set('phase', e.target.value)} placeholder="e.g. Construction" style={inputStyle} />
+              <Input value={form.phase || ''} onChange={e => set('phase', e.target.value)} placeholder="e.g. Build & Configure" style={inputStyle} />
             </div>
             <div>
               <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Type</Label>

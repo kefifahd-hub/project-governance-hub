@@ -156,7 +156,7 @@ What would you like to fine-tune first?`;
       ]);
       const today = new Date().toDateString();
       const overdueCapas = (auditFindings || []).filter(f => f.dueDate && f.status !== 'Closed' && new Date(f.dueDate) < new Date(today));
-      const turnoverPctTurnedOver = turnoverPackages?.length ? Math.round(turnoverPackages.filter(p => p.status === 'Turned Over to Ops').length / turnoverPackages.length * 100) : 0;
+      const turnoverPctTurnedOver = turnoverPackages?.length ? Math.round(turnoverPackages.filter(p => p.status === 'Handed Over to Support').length / turnoverPackages.length * 100) : 0;
       contextData = { actions, risks, crs, milestones, charter, stakeholders, raidItems, requirements, wbsElements, neurons, synapses, turnoverPackages, turnoverPctTurnedOver, overdueCapas, openLessons };
     } catch {}
 

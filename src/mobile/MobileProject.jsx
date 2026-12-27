@@ -44,7 +44,7 @@ export default function MobileProject() {
 
   const shortcuts = [
     can('ActionTracker') && { to: `/m/actions?id=${projectId}`, icon: CheckSquare, label: 'Actions', badge: overdue.length || null },
-    can('Reports') && { to: `/m/site-report?id=${projectId}`, icon: HardHat, label: 'Site report' },
+    can('Reports') && { to: `/m/site-report?id=${projectId}`, icon: HardHat, label: 'Delivery report' },
     can('QAQCDashboard') && { to: `/m/quality?id=${projectId}`, icon: ShieldAlert, label: 'Quality', badge: openNcs.length || null },
     { to: `/m/review?id=${projectId}`, icon: FileText, label: 'Reports & risks' },
   ].filter(Boolean);

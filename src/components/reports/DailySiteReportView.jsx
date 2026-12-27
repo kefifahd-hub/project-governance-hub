@@ -92,7 +92,7 @@ function DSRForm({ report, projectId, onSaved }) {
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
           <h2 className="text-xl font-bold" style={{ color: '#CADCFC' }}>
-            🏗️ Daily Site Report — {form.reportDate}
+            📋 Daily Delivery Report — {form.reportDate}
           </h2>
           <p className="text-xs mt-0.5" style={{ color: '#94A3B8' }}>DSR-{(form.reportDate || '').replace(/-/g, '')}</p>
         </div>
@@ -118,7 +118,7 @@ function DSRForm({ report, projectId, onSaved }) {
           <Input value={form.preparedBy || ''} onChange={e => set('preparedBy', e.target.value)} className="mt-1 h-8 text-sm" style={{ background: 'rgba(15,23,42,0.6)', borderColor: 'rgba(202,220,252,0.2)', color: '#F8FAFC' }} />
         </div>
         <div>
-          <Label className="text-xs" style={{ color: '#94A3B8' }}>Contractor</Label>
+          <Label className="text-xs" style={{ color: '#94A3B8' }}>Delivery Partner</Label>
           <Input value={form.contractorName || ''} onChange={e => set('contractorName', e.target.value)} className="mt-1 h-8 text-sm" style={{ background: 'rgba(15,23,42,0.6)', borderColor: 'rgba(202,220,252,0.2)', color: '#F8FAFC' }} />
         </div>
       </div>
@@ -148,13 +148,13 @@ function DSRForm({ report, projectId, onSaved }) {
       {/* Manpower */}
       <div className="p-4 rounded-xl space-y-3" style={{ background: 'rgba(30,39,97,0.4)', border: '1px solid rgba(202,220,252,0.1)' }}>
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold" style={{ color: '#CADCFC' }}>👷 Manpower / Main d'Œuvre</h3>
+          <h3 className="font-semibold" style={{ color: '#CADCFC' }}>👥 Work Effort</h3>
           <Button size="sm" variant="outline" onClick={addManpowerRow} style={{ borderColor: 'rgba(202,220,252,0.2)', color: '#CADCFC' }}><Plus className="w-3 h-3 mr-1" /> Add Row</Button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead><tr style={{ borderBottom: '1px solid rgba(202,220,252,0.1)' }}>
-              {['Zone', 'Contractor', 'Activity', '#Workers', 'Hours', ''].map(h => <th key={h} className="text-left py-1.5 pr-2 font-medium" style={{ color: '#64748b' }}>{h}</th>)}
+              {['Workstream', 'Team', 'Activity', '#People', 'Hours', ''].map(h => <th key={h} className="text-left py-1.5 pr-2 font-medium" style={{ color: '#64748b' }}>{h}</th>)}
             </tr></thead>
             <tbody>
               {manpower.map((row, i) => (
@@ -180,7 +180,7 @@ function DSRForm({ report, projectId, onSaved }) {
       {/* Equipment */}
       <div className="p-4 rounded-xl space-y-3" style={{ background: 'rgba(30,39,97,0.4)', border: '1px solid rgba(202,220,252,0.1)' }}>
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold" style={{ color: '#CADCFC' }}>🚜 Equipment / Équipements</h3>
+          <h3 className="font-semibold" style={{ color: '#CADCFC' }}>🖥️ Environments & Resources</h3>
           <Button size="sm" variant="outline" onClick={addEquipmentRow} style={{ borderColor: 'rgba(202,220,252,0.2)', color: '#CADCFC' }}><Plus className="w-3 h-3 mr-1" /> Add</Button>
         </div>
         <div className="overflow-x-auto">

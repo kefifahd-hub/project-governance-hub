@@ -244,7 +244,7 @@ function PrintTemplate({ report, project, sectionData }) {
             <Stat label="Total Workers" value={weekDSRs.reduce((s,d)=>s+(d.totalWorkers||0),0)} color="#3b82f6" />
             <Stat label="Total Hours" value={weekDSRs.reduce((s,d)=>s+(d.totalHours||0),0)} color="#10b981" />
           </div>
-          {weekDSRs.length === 0 && <p style={{ fontSize: '11px', color: '#64748b' }}>No daily site reports filed for this week.</p>}
+          {weekDSRs.length === 0 && <p style={{ fontSize: '11px', color: '#64748b' }}>No daily delivery reports filed for this week.</p>}
         </SectionBlock>
       )}
 

@@ -66,7 +66,7 @@ export default function ProjectDashboard() {
     enabled: !!projectId,
   });
 
-  const turnoverTurnedOver = turnoverPackages.filter(p => p.status === 'Turned Over to Ops').length;
+  const turnoverTurnedOver = turnoverPackages.filter(p => p.status === 'Handed Over to Support').length;
   const turnoverPct = turnoverPackages.length ? Math.round(turnoverTurnedOver / turnoverPackages.length * 100) : 0;
   const punchlistAOpen = turnoverPackages.reduce((s, p) => s + (p.punchlistA || 0), 0);
   const qg5 = qualityGates.find(g => g.gateNumber === 5);
@@ -93,7 +93,7 @@ export default function ProjectDashboard() {
   const turnoverItems = [
     { id: 'turned', icon: KeyRound, color: 'bg-green-500', value: `${turnoverPct}%`, caption: `${turnoverTurnedOver} of ${turnoverPackages.length} services`, valueColor: '#86EFAC', onClick: () => navigate(createPageUrl(`TurnoverPackages?id=${projectId}`)) },
     { id: 'punchlist', icon: ClipboardCheck, color: 'bg-amber-600', value: punchlistAOpen, caption: 'Critical defects open', valueColor: punchlistAOpen > 0 ? '#FCD34D' : '#86EFAC', onClick: () => navigate(createPageUrl(`TurnoverPackages?id=${projectId}`)) },
-    { id: 'qg5', icon: GitBranch, color: 'bg-green-600', value: qg5?.status || 'Not reached', caption: 'QG5 — Mechanical completion', onClick: () => navigate(createPageUrl(`QualityGates?id=${projectId}`)) },
+    { id: 'qg5', icon: GitBranch, color: 'bg-green-600', value: qg5?.status || 'Not reached', caption: 'QG5 — Build & integration', onClick: () => navigate(createPageUrl(`QualityGates?id=${projectId}`)) },
     { id: 'qg6', icon: GitBranch, color: 'bg-teal-500', value: qg6?.status || 'Not reached', caption: 'QG6 — Ready for Ops', onClick: () => navigate(createPageUrl(`QualityGates?id=${projectId}`)) },
   ];
 

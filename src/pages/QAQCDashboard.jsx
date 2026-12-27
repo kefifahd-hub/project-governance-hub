@@ -403,7 +403,7 @@ export default function QAQCDashboard() {
               />
             </div>
             <div className="space-y-2">
-              <Label style={{ color: '#94A3B8' }}>Equipment/System</Label>
+              <Label style={{ color: '#94A3B8' }}>Service / Application</Label>
               <Input
                 value={qaFormData.equipmentSystem}
                 onChange={(e) => setQAFormData({ ...qaFormData, equipmentSystem: e.target.value })}

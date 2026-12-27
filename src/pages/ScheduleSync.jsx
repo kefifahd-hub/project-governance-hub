@@ -349,7 +349,7 @@ export default function ScheduleSync() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs" style={{ color: '#64748b' }}>
                   <div className="flex items-start gap-2">
                     <span className="text-lg mt-0.5">🏗️</span>
-                    <div><div className="font-medium" style={{ color: '#94A3B8' }}>Primavera P6 (LDC)</div><div>Construction, civil, MEP works. Upload .XER or .XML weekly.</div></div>
+                    <div><div className="font-medium" style={{ color: '#94A3B8' }}>Primavera P6 (LDC)</div><div>Delivery schedule, workstreams and dependencies. Upload .XER or .XML weekly.</div></div>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-lg mt-0.5">📋</span>

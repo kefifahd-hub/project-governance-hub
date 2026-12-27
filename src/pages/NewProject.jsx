@@ -19,8 +19,8 @@ export default function NewProject() {
   const [formData, setFormData] = useState({
     projectName: '',
     clientName: '',
-    projectType: 'Battery Gigafactory',
-    currentPhase: 'Feasibility',
+    projectType: 'ERP / Finance Platform',
+    currentPhase: 'Discovery',
     status: 'Active',
     projectOwner: '',
     totalBudgetEurM: '',

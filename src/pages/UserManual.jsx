@@ -23,7 +23,7 @@ const FEATURE_GROUPS = [
   {
     group: 'Execution & Control',
     items: [
-      { name: 'Action Tracker', desc: 'Track actions, issues, decisions, RFIs and punch-list items across buckets, phases and assignees.' },
+      { name: 'Action Tracker', desc: 'Track actions, issues, decisions, RFIs and defect items across buckets, phases and assignees.' },
       { name: 'Risk Register', desc: 'Log risks with probability × impact scoring, category, owner, mitigation plan and target closure date.' },
       { name: 'RAID Log', desc: 'Maintain Assumptions, Issues and Dependencies with impact, owner, due date and resolution.' },
       { name: 'Change Management', desc: 'Raise and route change requests through review (technical, finance, schedule) to approval and implementation.' },
@@ -38,10 +38,10 @@ const FEATURE_GROUPS = [
   {
     group: 'Strategy & Finance',
     items: [
-      { name: 'Site Selection', desc: 'Score candidate sites against weighted criteria (ownership, plot, utilities, infrastructure, workforce, incentives).' },
+      { name: 'Platform Selection', desc: 'Score candidate platforms and vendors against weighted criteria (fit, integration, security, cost, support).' },
       { name: 'Feasibility Study', desc: 'Run the 11-tab feasibility assessment and produce a go / no-go recommendation with NPV and IRR.' },
       { name: 'Finance Model', desc: 'Build the full project financial model — capex, BOM, revenue, headcount, overheads, DCF and P&L.' },
-      { name: 'FEED Tracker', desc: 'Track Front-End Engineering Design items across the five FEED phases.' },
+      { name: 'Solution Design', desc: 'Track solution design items across the five design phases.' },
       { name: 'NPV Calculator', desc: 'Run NPV scenarios (base, optimistic, conservative) with payback and viability checks.' },
       { name: 'Client Briefing', desc: 'Generate a one-page executive briefing and download it for stakeholders.' },
     ],

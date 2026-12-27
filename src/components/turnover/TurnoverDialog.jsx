@@ -67,7 +67,7 @@ export default function TurnoverDialog({ open, onClose, projectId, pkg, wbsOptio
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Subsystem</Label>
+              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Module</Label>
               <Input value={form.subsystem || ''} onChange={e => set('subsystem', e.target.value)} style={inputStyle} />
             </div>
             <div>
@@ -87,25 +87,25 @@ export default function TurnoverDialog({ open, onClose, projectId, pkg, wbsOptio
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Construction %</Label>
+              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Build %</Label>
               <Input type="number" min={0} max={100} value={form.constructionPercent ?? 0} onChange={e => set('constructionPercent', parseFloat(e.target.value) || 0)} style={inputStyle} />
             </div>
             <div>
-              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Punchlist A</Label>
+              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Critical Defects</Label>
               <Input type="number" min={0} value={form.punchlistA ?? 0} onChange={e => set('punchlistA', parseInt(e.target.value) || 0)} style={inputStyle} />
             </div>
             <div>
-              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Punchlist B</Label>
+              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Minor Defects</Label>
               <Input type="number" min={0} value={form.punchlistB ?? 0} onChange={e => set('punchlistB', parseInt(e.target.value) || 0)} style={inputStyle} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Custodian From</Label>
+              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Handover From</Label>
               <Input value={form.custodianFrom || ''} onChange={e => set('custodianFrom', e.target.value)} style={inputStyle} />
             </div>
             <div>
-              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Custodian To</Label>
+              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Handover To</Label>
               <Input value={form.custodianTo || ''} onChange={e => set('custodianTo', e.target.value)} style={inputStyle} />
             </div>
           </div>

@@ -94,7 +94,7 @@ export default function useWelcomeSummary(projects = []) {
         c.title ? `${c.crNumber || 'Change request'} · ${truncate(c.title, 52)}` : ''
       );
       add(siteReports, 'site', (s) =>
-        `Daily site report ${s.reportRef || ''} ${s.status ? String(s.status).toLowerCase() : 'updated'}`.trim()
+        `Daily delivery report ${s.reportRef || ''} ${s.status ? String(s.status).toLowerCase() : 'updated'}`.trim()
       );
 
       return rows

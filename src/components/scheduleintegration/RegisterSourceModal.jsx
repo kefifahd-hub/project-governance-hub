@@ -44,7 +44,7 @@ export default function RegisterSourceModal({ projectId, onClose }) {
           <div className="space-y-4">
             <div>
               <Label className="text-xs" style={{ color: '#94A3B8' }}>Source Name *</Label>
-              <Input value={form.sourceName} onChange={e => set('sourceName', e.target.value)} placeholder="e.g. LDC Construction Schedule" className="mt-1" style={{ background: 'rgba(30,39,97,0.6)', borderColor: 'rgba(202,220,252,0.2)', color: '#F8FAFC' }} />
+              <Input value={form.sourceName} onChange={e => set('sourceName', e.target.value)} placeholder="e.g. Delivery Programme Schedule" className="mt-1" style={{ background: 'rgba(30,39,97,0.6)', borderColor: 'rgba(202,220,252,0.2)', color: '#F8FAFC' }} />
             </div>
 
             <div className="grid grid-cols-2 gap-3">

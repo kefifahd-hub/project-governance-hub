@@ -331,7 +331,7 @@ export default function WorkflowBuilder() {
               <Input
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="e.g. Mechanical Completion Handover"
+                placeholder="e.g. Release Handover to Support"
                 style={{ background: 'rgba(30,39,97,0.5)', borderColor: 'rgba(202,220,252,0.2)', color: '#F8FAFC' }}
               />
             </div>

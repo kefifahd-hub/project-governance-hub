@@ -82,7 +82,7 @@ export function MobileBottomNav() {
             <DrawerHeader className="px-0 text-left"><DrawerTitle style={{ color: C.text }}>{sheet === 'capture' ? 'Capture' : 'More'}</DrawerTitle></DrawerHeader>
             {sheet === 'capture' ? (
               <>
-                {can('Reports') && <SheetLink to={withProject('/m/site-report')} icon={HardHat} label="Daily site report" hint="Weather, crews, equipment, events, photos" onClick={close} />}
+                {can('Reports') && <SheetLink to={withProject('/m/site-report')} icon={HardHat} label="Daily delivery report" hint="Progress, workstreams, events, photos" onClick={close} />}
                 {can('QAQCDashboard') && <SheetLink to={withProject('/m/quality')} icon={ShieldAlert} label="Quality issue" hint="Log a non-conformity with photos" onClick={close} color={C.amber} />}
                 {!can('Reports') && !can('QAQCDashboard') && <p className="text-sm py-4" style={{ color: C.muted }}>Your role can't capture reports or quality issues.</p>}
               </>

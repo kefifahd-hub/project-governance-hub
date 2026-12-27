@@ -11,14 +11,14 @@ const DEFAULT_WEEKLY_SECTIONS = [
   { id: 'actions', label: 'Action Tracker', icon: '📋', source: 'Action Tracker', locked: false },
   { id: 'risks', label: 'Risk Status', icon: '⚠️', source: 'Risk Register', locked: false },
   { id: 'changes', label: 'Change Management', icon: '🔄', source: 'Change Management', locked: false },
-  { id: 'site', label: 'Site Activity', icon: '🏗️', source: 'Daily Site Reports', locked: false },
+  { id: 'site', label: 'Delivery Activity', icon: '📋', source: 'Daily Delivery Reports', locked: false },
   { id: 'quality', label: 'Quality Gates', icon: '🚩', source: 'Quality Gates', locked: false },
   { id: 'lookahead', label: '2-Week Look-Ahead', icon: '🔭', source: 'All Modules', locked: false },
   { id: 'feasibility', label: 'Feasibility Score', icon: '📊', source: 'Feasibility Study', locked: false },
   { id: 'procurement', label: 'Procurement Status', icon: '📦', source: 'Action Tracker', locked: false },
-  { id: 'hse', label: 'HSE / Safety', icon: '🦺', source: 'Daily Site Reports', locked: false },
+  { id: 'hse', label: 'Quality & Security', icon: '🛡️', source: 'Daily Delivery Reports', locked: false },
   { id: 'stakeholder', label: 'Stakeholder Update', icon: '👥', source: 'Manual', locked: false },
-  { id: 'photos', label: 'Photo Documentation', icon: '📷', source: 'Daily Site Reports', locked: false },
+  { id: 'photos', label: 'Photo Documentation', icon: '📷', source: 'Daily Delivery Reports', locked: false },
 ];
 
 export default function SectionConfigModal({ projectId, reportType, enabledSections, onSave, onClose }) {

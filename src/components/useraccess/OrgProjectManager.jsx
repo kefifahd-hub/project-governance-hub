@@ -17,13 +17,14 @@ const STATUS_COLOR = {
 };
 
 const PROJECT_TYPES = [
-  'Battery Gigafactory', 'Data Center', 'Energy Storage (BESS)', 'Mining & Minerals',
-  'Steel & Metals', 'Oil & Gas', 'Chemicals & Process', 'Renewables (Solar / Wind)',
-  'Semiconductor Fab', 'Pharma & Biotech', 'Infrastructure & Utilities', 'Other',
+  'ERP / Finance Platform', 'CRM & Sales Platform', 'E-commerce & Marketplace',
+  'Spare Parts Catalogue', 'Truck Configurator', 'Dealer & Branch Portal',
+  'Data & Analytics Platform', 'Integration & API Platform', 'Cloud & Infrastructure',
+  'Mobile Application', 'Cybersecurity & Compliance', 'Other',
 ];
 const PROJECT_PHASES = [
-  'Feasibility', 'Pre-FEED', 'FEED', 'Investment Decision', 'Project Setup',
-  'Detailed Engineering', 'Procurement', 'Construction', 'Commissioning', 'SOP',
+  'Discovery', 'Business Case', 'Solution Design', 'Solution Approval', 'Setup & Resourcing',
+  'Build & Configure', 'Integrate & Migrate', 'Test & Validate', 'Deploy & Hypercare', 'Live Operations',
 ];
 
 export default function OrgProjectManager({ org, projects, allProjects, orgs }) {
@@ -31,7 +32,7 @@ export default function OrgProjectManager({ org, projects, allProjects, orgs }) 
   const [assignId, setAssignId] = useState('');
   const [moveTarget, setMoveTarget] = useState({});
   const [showCreate, setShowCreate] = useState(false);
-  const [newProj, setNewProj] = useState({ projectName: '', clientName: '', projectType: 'Other', currentPhase: 'Feasibility' });
+  const [newProj, setNewProj] = useState({ projectName: '', clientName: '', projectType: 'Other', currentPhase: 'Discovery' });
   const qc = useQueryClient();
 
   const { data: me } = useQuery({ queryKey: ['me'], queryFn: () => base44.auth.me() });
@@ -101,7 +102,7 @@ export default function OrgProjectManager({ org, projects, allProjects, orgs }) 
       });
       invalidate();
       setShowCreate(false);
-      setNewProj({ projectName: '', clientName: '', projectType: 'Other', currentPhase: 'Feasibility' });
+      setNewProj({ projectName: '', clientName: '', projectType: 'Other', currentPhase: 'Discovery' });
     },
   });
 

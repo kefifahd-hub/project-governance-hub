@@ -39,8 +39,8 @@ Never ask the user to go to another page — handle it right here in the convers
 `;
 
 const TURNOVER_STATUSES = [
-  'Construction Complete', 'Walkdown', 'Punchlist A Cleared', 'Mechanical Completion',
-  'Commissioning', 'Ready for Ops', 'Turned Over to Ops',
+  'Development Complete', 'Technical Review', 'Critical Defects Cleared', 'System Ready',
+  'Testing & Validation', 'Ready for Operations', 'Handed Over to Support',
 ];
 
 export function buildSystemPrompt(user, project, contextData = {}) {
@@ -89,8 +89,8 @@ export function buildSystemPrompt(user, project, contextData = {}) {
     : '  (Brainiac graph not loaded)';
 
   const turnoverSummary = contextData.turnoverPackages?.length
-    ? `  Total: ${contextData.turnoverPackages.length} | Turned Over: ${contextData.turnoverPackages.filter(p => p.status === 'Turned Over to Ops').length} (${contextData.turnoverPctTurnedOver}%)\n  By status: ${TURNOVER_STATUSES.map(s => `${s}: ${contextData.turnoverPackages.filter(p => p.status === s).length}`).join(', ')}\n  Punchlist A open (total): ${contextData.turnoverPackages.reduce((sum, p) => sum + (p.punchlistA || 0), 0)}`
-    : '  (no turnover packages loaded)';
+    ? `  Total: ${contextData.turnoverPackages.length} | Handed Over: ${contextData.turnoverPackages.filter(p => p.status === 'Handed Over to Support').length} (${contextData.turnoverPctTurnedOver}%)\n  By status: ${TURNOVER_STATUSES.map(s => `${s}: ${contextData.turnoverPackages.filter(p => p.status === s).length}`).join(', ')}\n  Critical defects open (total): ${contextData.turnoverPackages.reduce((sum, p) => sum + (p.punchlistA || 0), 0)}`
+    : '  (no handover packages loaded)';
 
   const overdueCapaSummary = contextData.overdueCapas?.length
     ? contextData.overdueCapas.slice(0, 10).map(f => `  - [${f.severity}] ${(f.description || '').slice(0, 80)} | Owner: ${f.owner || 'TBD'} | Due: ${f.dueDate || 'TBD'}`).join('\n')
@@ -141,7 +141,7 @@ ${wbsSummary}
 ### Brainiac Neural Graph (module map + connections):
 ${brainiacGraph}
 
-### Turnover Packages:
+### Release Handover Packages:
 ${turnoverSummary}
 
 ### Overdue CAPAs (audit findings past due, not closed):
