@@ -13,14 +13,14 @@ import { createPageUrl } from '../utils';
 import OptimizeWithAI from '../components/governance/OptimizeWithAI';
 
 const GATE_DEFS = [
-  { number: 0, name: 'QG0 — Opportunity', checklist: ['Business case defined', 'Market demand validated', 'High-level budget range identified', 'Strategic alignment confirmed'] },
-  { number: 1, name: 'QG1 — Concept', checklist: ['Concept design complete', 'Site shortlist defined', 'Class 5 estimate (±50%)', 'Risk register initiated', 'Stakeholder map created'] },
-  { number: 2, name: 'QG2 — FEED Complete', checklist: ['FEED package complete', 'Class 3 estimate (±20%)', 'Permitting path defined', 'Procurement strategy approved', 'HAZID/HAZOP completed', 'Charter approved'] },
-  { number: 3, name: 'QG3 — Investment Decision', checklist: ['NPV/IRR targets met', 'Funding secured', 'Board approval obtained', 'Project execution plan approved', 'EPC contract strategy finalized'] },
-  { number: 4, name: 'QG4 — Project Setup', checklist: ['PMO team mobilized', 'Master baseline schedule established', 'Budget allocated to WBS', 'Permits granted', 'Site access secured'] },
-  { number: 5, name: 'QG5 — Construction', checklist: ['Groundbreaking complete', 'Major equipment ordered', 'Construction permits valid', 'Quality plan in execution', 'Safety program active'] },
-  { number: 6, name: 'QG6 — Commissioning', checklist: ['Mechanical completion verified', 'Pre-commissioning checks done', 'Commissioning plan approved', 'Operator training started', 'Punch list <5% open'] },
-  { number: 7, name: 'QG7 — Full Production', checklist: ['Performance tests passed', 'Ramp-up curve on target', 'Handover to operations complete', 'Final cost reconciliation done', 'Lessons learned documented'] },
+  { number: 0, name: 'QG0 — Opportunity', checklist: ['Business case defined', 'User demand validated', 'High-level budget range identified', 'Strategic alignment confirmed'] },
+  { number: 1, name: 'QG1 — Concept', checklist: ['Solution concept agreed', 'Platform shortlist defined', 'Order of magnitude estimate', 'Risk register initiated', 'Stakeholder map created'] },
+  { number: 2, name: 'QG2 — Solution Design Complete', checklist: ['Design package complete', 'Detailed estimate (±20%)', 'Integration & data path defined', 'Delivery strategy approved', 'Security & compliance review completed', 'Charter approved'] },
+  { number: 3, name: 'QG3 — Solution Approval', checklist: ['NPV/IRR targets met', 'Funding secured', 'Board approval obtained', 'Delivery plan approved', 'Vendor contract strategy finalized'] },
+  { number: 4, name: 'QG4 — Setup & Resourcing', checklist: ['Delivery team mobilized', 'Baseline schedule established', 'Budget allocated to WBS', 'Licences approved', 'Environment access secured'] },
+  { number: 5, name: 'QG5 — Build & Integration', checklist: ['Development started', 'Core platform configured', 'Key integrations built', 'Quality plan in execution', 'Security controls in place'] },
+  { number: 6, name: 'QG6 — Test & Validate', checklist: ['System testing verified', 'UAT completed', 'Go-live plan approved', 'User training started', 'Critical defects <5% open'] },
+  { number: 7, name: 'QG7 — Live Operations', checklist: ['Performance tests passed', 'Adoption curve on target', 'Handover to support complete', 'Final cost reconciliation done', 'Lessons learned documented'] },
 ];
 
 const STATUS_STYLES = {

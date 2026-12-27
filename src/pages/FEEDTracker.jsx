@@ -49,7 +49,7 @@ export default function FEEDTracker() {
 
   const createDefaultMilestones = useMutation({
     mutationFn: async () => {
-      const phases = ['Feasibility', 'Pre-FEED', 'FEED', 'Investment Decision', 'Project Setup', 'Detailed Engineering', 'Procurement', 'Construction', 'Commissioning', 'SOP'];
+      const phases = ['Discovery', 'Business Case', 'Solution Design', 'Solution Approval', 'Setup & Resourcing', 'Build & Configure', 'Integrate & Migrate', 'Test & Validate', 'Deploy & Hypercare', 'Live Operations'];
       const milestoneData = phases.map(phase => ({
         projectId,
         phaseName: phase,
@@ -97,7 +97,7 @@ export default function FEEDTracker() {
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Dashboard
           </Button>
-          <h1 className="text-3xl font-bold" style={{ color: '#CADCFC' }}>FEED Tracker</h1>
+          <h1 className="text-3xl font-bold" style={{ color: '#CADCFC' }}>Solution Design</h1>
           <p className="mt-2" style={{ color: '#94A3B8' }}>{project.projectName}</p>
         </div>
       </div>

@@ -12,43 +12,44 @@
     },
     "packageCode": {
       "type": "string",
-      "description": "Package code e.g. TOP-014"
+      "description": "Handover package code e.g. REL-014"
     },
     "systemName": {
       "type": "string",
-      "description": "System name"
+      "description": "Service / application name"
     },
     "subsystem": {
       "type": "string",
-      "description": "Subsystem"
+      "description": "Module or component"
     },
     "scope": {
       "type": "string",
-      "description": "Scope of the package"
+      "description": "Scope of the release package"
     },
     "constructionPercent": {
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "default": 0
+      "default": 0,
+      "description": "Build / configuration completion percentage"
     },
     "punchlistA": {
       "type": "number",
       "default": 0,
-      "description": "Must-fix items before energisation"
+      "description": "Critical defects that must be fixed before go-live"
     },
     "punchlistB": {
       "type": "number",
       "default": 0,
-      "description": "Fix-later items"
+      "description": "Minor defects that can be fixed after go-live"
     },
     "custodianFrom": {
       "type": "string",
-      "description": "Handing-over custodian e.g. Construction"
+      "description": "Handing-over team e.g. Delivery"
     },
     "custodianTo": {
       "type": "string",
-      "description": "Receiving custodian e.g. Commissioning / Operations"
+      "description": "Receiving team e.g. Testing / Operations"
     },
     "targetDate": {
       "type": "string",
@@ -69,16 +70,16 @@
     "status": {
       "type": "string",
       "enum": [
-        "Construction Complete",
-        "Walkdown",
-        "Punchlist A Cleared",
-        "Mechanical Completion",
-        "Commissioning",
-        "Ready for Ops",
-        "Turned Over to Ops"
+        "Development Complete",
+        "Technical Review",
+        "Critical Defects Cleared",
+        "System Ready",
+        "Testing & Validation",
+        "Ready for Operations",
+        "Handed Over to Support"
       ],
-      "default": "Construction Complete",
-      "description": "Turnover workflow status"
+      "default": "Development Complete",
+      "description": "Release handover status"
     }
   },
   "required": [

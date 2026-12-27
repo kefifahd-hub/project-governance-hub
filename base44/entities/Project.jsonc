@@ -17,20 +17,20 @@
     "projectType": {
       "type": "string",
       "enum": [
-        "Battery Gigafactory",
-        "Data Center",
-        "Energy Storage (BESS)",
-        "Mining & Minerals",
-        "Steel & Metals",
-        "Oil & Gas",
-        "Chemicals & Process",
-        "Renewables (Solar / Wind)",
-        "Semiconductor Fab",
-        "Pharma & Biotech",
-        "Infrastructure & Utilities",
+        "ERP / Finance Platform",
+        "CRM & Sales Platform",
+        "E-commerce & Marketplace",
+        "Spare Parts Catalogue",
+        "Truck Configurator",
+        "Dealer & Branch Portal",
+        "Data & Analytics Platform",
+        "Integration & API Platform",
+        "Cloud & Infrastructure",
+        "Mobile Application",
+        "Cybersecurity & Compliance",
         "Other"
       ],
-      "description": "Industry / type of project"
+      "description": "Solution type / platform category"
     },
     "totalBudgetEurM": {
       "type": "number",
@@ -39,18 +39,18 @@
     "currentPhase": {
       "type": "string",
       "enum": [
-        "Feasibility",
-        "Pre-FEED",
-        "FEED",
-        "Investment Decision",
-        "Project Setup",
-        "Detailed Engineering",
-        "Procurement",
-        "Construction",
-        "Commissioning",
-        "SOP"
+        "Discovery",
+        "Business Case",
+        "Solution Design",
+        "Solution Approval",
+        "Setup & Resourcing",
+        "Build & Configure",
+        "Integrate & Migrate",
+        "Test & Validate",
+        "Deploy & Hypercare",
+        "Live Operations"
       ],
-      "description": "Current project phase"
+      "description": "Current delivery phase"
     },
     "healthScore": {
       "type": "number",

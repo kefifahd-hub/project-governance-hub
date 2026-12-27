@@ -17,10 +17,10 @@
         "SAT",
         "Inspection",
         "Audit",
-        "Commissioning Test",
+        "Deployment Test",
         "Other"
       ],
-      "description": "Type of QA/QC activity"
+      "description": "Type of quality assurance activity"
     },
     "testName": {
       "type": "string",
@@ -28,7 +28,7 @@
     },
     "equipmentSystem": {
       "type": "string",
-      "description": "Equipment or system being tested"
+      "description": "Service or application being tested"
     },
     "status": {
       "type": "string",
@@ -55,7 +55,7 @@
     },
     "location": {
       "type": "string",
-      "description": "Test location"
+      "description": "Test location or environment"
     },
     "inspector": {
       "type": "string",
@@ -63,12 +63,12 @@
     },
     "vendor": {
       "type": "string",
-      "description": "Vendor/contractor"
+      "description": "Vendor / delivery partner"
     },
     "ncCount": {
       "type": "integer",
       "default": 0,
-      "description": "Number of non-conformities raised"
+      "description": "Number of defects raised"
     },
     "findings": {
       "type": "string",

@@ -10,13 +10,13 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 
 export const TURNOVER_STATUSES = [
-  'Construction Complete',
-  'Walkdown',
-  'Punchlist A Cleared',
-  'Mechanical Completion',
-  'Commissioning',
-  'Ready for Ops',
-  'Turned Over to Ops',
+  'Development Complete',
+  'Technical Review',
+  'Critical Defects Cleared',
+  'System Ready',
+  'Testing & Validation',
+  'Ready for Operations',
+  'Handed Over to Support',
 ];
 
 const inputStyle = { background: 'rgba(30,39,97,0.5)', borderColor: 'rgba(202,220,252,0.2)', color: '#F8FAFC' };
@@ -29,8 +29,8 @@ export default function TurnoverDialog({ open, onClose, projectId, pkg, wbsOptio
     if (open) {
       setForm(pkg ? { ...pkg } : {
         packageCode: '', systemName: '', subsystem: '', scope: '', constructionPercent: 0,
-        punchlistA: 0, punchlistB: 0, custodianFrom: 'Construction', custodianTo: 'Commissioning',
-        targetDate: '', actualDate: '', wbsCode: '', notes: '', status: 'Construction Complete',
+        punchlistA: 0, punchlistB: 0, custodianFrom: 'Delivery', custodianTo: 'Testing',
+        targetDate: '', actualDate: '', wbsCode: '', notes: '', status: 'Development Complete',
       });
     }
   }, [open, pkg]);
@@ -52,16 +52,16 @@ export default function TurnoverDialog({ open, onClose, projectId, pkg, wbsOptio
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent style={{ background: 'rgba(10,15,40,0.99)', borderColor: 'rgba(202,220,252,0.1)' }} className="max-w-2xl max-h-[92vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle style={{ color: '#CADCFC' }}>{pkg ? 'Edit Turnover Package' : 'Add Turnover Package'}</DialogTitle>
+          <DialogTitle style={{ color: '#CADCFC' }}>{pkg ? 'Edit Handover Package' : 'Add Handover Package'}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Package Code *</Label>
-              <Input value={form.packageCode || ''} onChange={e => set('packageCode', e.target.value)} placeholder="TOP-014" required style={inputStyle} />
+              <Input value={form.packageCode || ''} onChange={e => set('packageCode', e.target.value)} placeholder="REL-014" required style={inputStyle} />
             </div>
             <div>
-              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>System Name *</Label>
+              <Label className="text-xs mb-1 block" style={{ color: '#94A3B8' }}>Service Name *</Label>
               <Input value={form.systemName || ''} onChange={e => set('systemName', e.target.value)} required style={inputStyle} />
             </div>
           </div>

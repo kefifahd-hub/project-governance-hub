@@ -13,18 +13,18 @@
     "phaseName": {
       "type": "string",
       "enum": [
-        "Feasibility",
-        "Pre-FEED",
-        "FEED",
-        "Investment Decision",
-        "Project Setup",
-        "Detailed Engineering",
-        "Procurement",
-        "Construction",
-        "Commissioning",
-        "SOP"
+        "Discovery",
+        "Business Case",
+        "Solution Design",
+        "Solution Approval",
+        "Setup & Resourcing",
+        "Build & Configure",
+        "Integrate & Migrate",
+        "Test & Validate",
+        "Deploy & Hypercare",
+        "Live Operations"
       ],
-      "description": "Phase name"
+      "description": "Delivery phase name"
     },
     "completionPercent": {
       "type": "number",

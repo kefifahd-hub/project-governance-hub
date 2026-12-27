@@ -91,8 +91,8 @@ export default function ProjectDashboard() {
   ];
 
   const turnoverItems = [
-    { id: 'turned', icon: KeyRound, color: 'bg-green-500', value: `${turnoverPct}%`, caption: `${turnoverTurnedOver} of ${turnoverPackages.length} systems`, valueColor: '#86EFAC', onClick: () => navigate(createPageUrl(`TurnoverPackages?id=${projectId}`)) },
-    { id: 'punchlist', icon: ClipboardCheck, color: 'bg-amber-600', value: punchlistAOpen, caption: 'Punchlist A open', valueColor: punchlistAOpen > 0 ? '#FCD34D' : '#86EFAC', onClick: () => navigate(createPageUrl(`TurnoverPackages?id=${projectId}`)) },
+    { id: 'turned', icon: KeyRound, color: 'bg-green-500', value: `${turnoverPct}%`, caption: `${turnoverTurnedOver} of ${turnoverPackages.length} services`, valueColor: '#86EFAC', onClick: () => navigate(createPageUrl(`TurnoverPackages?id=${projectId}`)) },
+    { id: 'punchlist', icon: ClipboardCheck, color: 'bg-amber-600', value: punchlistAOpen, caption: 'Critical defects open', valueColor: punchlistAOpen > 0 ? '#FCD34D' : '#86EFAC', onClick: () => navigate(createPageUrl(`TurnoverPackages?id=${projectId}`)) },
     { id: 'qg5', icon: GitBranch, color: 'bg-green-600', value: qg5?.status || 'Not reached', caption: 'QG5 — Mechanical completion', onClick: () => navigate(createPageUrl(`QualityGates?id=${projectId}`)) },
     { id: 'qg6', icon: GitBranch, color: 'bg-teal-500', value: qg6?.status || 'Not reached', caption: 'QG6 — Ready for Ops', onClick: () => navigate(createPageUrl(`QualityGates?id=${projectId}`)) },
   ];
@@ -100,7 +100,7 @@ export default function ProjectDashboard() {
   const closureItems = [
     { id: 'lessons', icon: BookOpen, color: 'bg-sky-500', value: openLessons, caption: 'Open lessons learned', onClick: () => navigate(createPageUrl(`LessonsLearned?id=${projectId}`)) },
     { id: 'findings', icon: Search, color: 'bg-purple-500', value: openFindings, caption: 'Open audit findings', valueColor: openFindings > 0 ? '#FCD34D' : undefined, onClick: () => navigate(createPageUrl(`AuditRegister?id=${projectId}`)) },
-    { id: 'turnover', icon: KeyRound, color: 'bg-green-500', value: `${turnoverPct}%`, caption: 'Turnover complete', onClick: () => navigate(createPageUrl(`TurnoverPackages?id=${projectId}`)) },
+    { id: 'turnover', icon: KeyRound, color: 'bg-green-500', value: `${turnoverPct}%`, caption: 'Handover complete', onClick: () => navigate(createPageUrl(`TurnoverPackages?id=${projectId}`)) },
     { id: 'reports', icon: BarChart3, color: 'bg-slate-500', value: 'Open', caption: 'Close-out reports', onClick: () => navigate(createPageUrl(`Reports?id=${projectId}`)) },
   ];
 
@@ -219,7 +219,7 @@ export default function ProjectDashboard() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
         <CompactStatGroup label="Project Initiation" items={initiationItems} />
         {turnoverPackages.length > 0 && (
-          <CompactStatGroup label="Turnover & Handover Readiness" items={turnoverItems} />
+          <CompactStatGroup label="Release & Handover Readiness" items={turnoverItems} />
         )}
         <CompactStatGroup label="Project Closure" items={closureItems} />
       </div>

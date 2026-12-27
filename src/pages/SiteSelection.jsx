@@ -97,7 +97,7 @@ export default function SiteSelection() {
             <div>
               <h1 className="text-2xl font-bold" style={{ color: '#CADCFC' }}>
                 <MapPin className="w-6 h-6 inline mr-2 mb-1" style={{ color: '#00A896' }} />
-                Site Selection
+                Platform Selection
               </h1>
               <p className="text-sm" style={{ color: '#94A3B8' }}>{project?.projectName}</p>
             </div>

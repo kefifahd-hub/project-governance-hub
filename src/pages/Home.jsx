@@ -373,13 +373,13 @@ export default function Home() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label style={{ color: '#94A3B8' }}>Industry / type</Label>
+                  <Label style={{ color: '#94A3B8' }}>Solution type</Label>
                   <Select value={editFormData.projectType} onValueChange={(value) => setEditFormData({ ...editFormData, projectType: value })}>
                     <SelectTrigger style={{ background: 'rgba(30, 39, 97, 0.5)', borderColor: 'rgba(202, 220, 252, 0.2)', color: '#F8FAFC' }}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {["Battery Gigafactory","Data Center","Energy Storage (BESS)","Mining & Minerals","Steel & Metals","Oil & Gas","Chemicals & Process","Renewables (Solar / Wind)","Semiconductor Fab","Pharma & Biotech","Infrastructure & Utilities","Other"].map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                      {["ERP / Finance Platform","CRM & Sales Platform","E-commerce & Marketplace","Spare Parts Catalogue","Truck Configurator","Dealer & Branch Portal","Data & Analytics Platform","Integration & API Platform","Cloud & Infrastructure","Mobile Application","Cybersecurity & Compliance","Other"].map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
@@ -390,16 +390,16 @@ export default function Home() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Feasibility">Feasibility</SelectItem>
-                      <SelectItem value="Pre-FEED">Pre-FEED</SelectItem>
-                      <SelectItem value="FEED">FEED</SelectItem>
-                      <SelectItem value="Investment Decision">Investment Decision</SelectItem>
-                      <SelectItem value="Project Setup">Project Setup</SelectItem>
-                      <SelectItem value="Detailed Engineering">Detailed Engineering</SelectItem>
-                      <SelectItem value="Procurement">Procurement</SelectItem>
-                      <SelectItem value="Construction">Construction</SelectItem>
-                      <SelectItem value="Commissioning">Commissioning</SelectItem>
-                      <SelectItem value="SOP">SOP</SelectItem>
+                      <SelectItem value="Discovery">Discovery</SelectItem>
+                      <SelectItem value="Business Case">Business Case</SelectItem>
+                      <SelectItem value="Solution Design">Solution Design</SelectItem>
+                      <SelectItem value="Solution Approval">Solution Approval</SelectItem>
+                      <SelectItem value="Setup & Resourcing">Setup & Resourcing</SelectItem>
+                      <SelectItem value="Build & Configure">Build & Configure</SelectItem>
+                      <SelectItem value="Integrate & Migrate">Integrate & Migrate</SelectItem>
+                      <SelectItem value="Test & Validate">Test & Validate</SelectItem>
+                      <SelectItem value="Deploy & Hypercare">Deploy & Hypercare</SelectItem>
+                      <SelectItem value="Live Operations">Live Operations</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

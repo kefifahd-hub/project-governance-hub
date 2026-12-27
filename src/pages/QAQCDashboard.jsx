@@ -172,7 +172,7 @@ export default function QAQCDashboard() {
           </Button>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold" style={{ color: '#CADCFC' }}>QA/QC Dashboard</h1>
+              <h1 className="text-3xl font-bold" style={{ color: '#CADCFC' }}>Quality Assurance</h1>
               <p className="mt-2" style={{ color: '#94A3B8' }}>{project.projectName}</p>
             </div>
             <div className="flex gap-3">
@@ -372,7 +372,7 @@ export default function QAQCDashboard() {
                     <SelectItem value="SAT">SAT</SelectItem>
                     <SelectItem value="Inspection">Inspection</SelectItem>
                     <SelectItem value="Audit">Audit</SelectItem>
-                    <SelectItem value="Commissioning Test">Commissioning Test</SelectItem>
+                    <SelectItem value="Deployment Test">Deployment Test</SelectItem>
                     <SelectItem value="Other">Other</SelectItem>
                   </SelectContent>
                 </Select>
